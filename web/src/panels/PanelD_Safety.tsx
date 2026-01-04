@@ -1,14 +1,12 @@
-import type { Boat } from "../types/boat";
 import PanelShell from "../components/PanelShell";
+import type { BoatSummary } from "../types/boat";
 
 export default function PanelD_Safety({
   mode,
   selectedBoat,
-  stale,
 }: {
   mode: "overview" | "detail";
-  selectedBoat: Boat | null;
-  stale: boolean;
+  selectedBoat: BoatSummary | null;
 }) {
   return (
     <PanelShell
@@ -16,7 +14,7 @@ export default function PanelD_Safety({
       headerRight={
         selectedBoat ? (
           <span style={{ fontSize: 12, color: "#6B7280" }}>
-            {stale ? "stale" : "live"}
+            {selectedBoat.stale ? "stale" : "live"}
           </span>
         ) : (
           <span style={{ fontSize: 12, color: "#6B7280" }}>N/A</span>
@@ -37,8 +35,8 @@ export default function PanelD_Safety({
           </div>
 
           <div style={{ fontSize: 12, color: "#6B7280" }}>
-            (placeholder) 배터리/전류/온도/RPM 등은 telemetry 스키마 추가 후
-            표시
+            (placeholder) power/motors 토픽을 붙이면 배터리/전류/RPM/온도를 표시
+            가능
           </div>
 
           <div

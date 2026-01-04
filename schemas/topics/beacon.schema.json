@@ -1,0 +1,12 @@
+{
+  "$id": "urn:boat:topic:beacon",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": true,
+  "allOf": [{ "$ref": "urn:boat:common:header" }],
+  "required": ["status"],
+  "properties": {
+    "topic": { "const": "beacon" },
+    "status": { "type": "string", "minLength": 1, "maxLength": 32 }
+  }
+}

@@ -1,6 +1,10 @@
-import type { Boat } from "../types/boat";
 import PanelShell from "../components/PanelShell";
-import { formatAgo } from "../utils/time";
+import type { BoatSummary } from "../types/boat";
+
+function formatAgo(ms: number) {
+  if (ms < 1000) return `${ms}ms`;
+  return `${(ms / 1000).toFixed(1)}s`;
+}
 
 export default function PanelB_Log({
   mode,
@@ -8,7 +12,7 @@ export default function PanelB_Log({
   selectedBoatId,
 }: {
   mode: "overview" | "detail";
-  boats: Boat[];
+  boats: BoatSummary[];
   selectedBoatId: string | null;
 }) {
   const list = boats
@@ -27,7 +31,7 @@ export default function PanelB_Log({
     >
       <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
         <div style={{ fontSize: 12, color: "#6B7280" }}>
-          (지금은 예시) 요약 → 상세 구조로 확장 예정
+          (현재는 요약 표시) 나중에 /boats/:id/state 및 이벤트 토픽을 붙여 확장
         </div>
 
         <div>
@@ -40,6 +44,7 @@ export default function PanelB_Log({
               <li key={b.boat_id}>
                 {b.boat_id} / {b.status} / last seen{" "}
                 {formatAgo(Math.max(0, Date.now() - b.received_at))} ago
+                {b.stale ? " (stale)" : ""}
               </li>
             ))}
           </ul>

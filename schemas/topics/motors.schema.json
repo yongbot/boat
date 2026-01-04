@@ -1,0 +1,29 @@
+{
+  "$id": "urn:boat:topic:motors",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": true,
+  "allOf": [{ "$ref": "urn:boat:common:header" }],
+  "required": ["left", "right"],
+  "properties": {
+    "topic": { "const": "motors" },
+    "left": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rpm", "temp_c"],
+      "properties": {
+        "rpm": { "type": "number" },
+        "temp_c": { "type": "number" }
+      }
+    },
+    "right": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rpm", "temp_c"],
+      "properties": {
+        "rpm": { "type": "number" },
+        "temp_c": { "type": "number" }
+      }
+    }
+  }
+}

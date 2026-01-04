@@ -1,16 +1,13 @@
 {
-  "name": "server",
+  "name": "boat-server",
   "version": "1.0.0",
-  "description": "",
+  "type": "module",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "node index.js"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
   "dependencies": {
     "ajv": "^8.17.1",
-    "express": "^5.2.1"
+    "express": "^4.19.2"
   }
 }

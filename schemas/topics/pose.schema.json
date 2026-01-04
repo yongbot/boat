@@ -1,0 +1,14 @@
+{
+  "$id": "urn:boat:topic:pose",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": true,
+  "allOf": [{ "$ref": "urn:boat:common:header" }],
+  "required": ["pos"],
+  "properties": {
+    "topic": { "const": "pose" },
+    "pos": { "$ref": "urn:boat:common:vector3" },
+    "vel": { "$ref": "urn:boat:common:vector3" },
+    "heading_deg": { "type": "number" }
+  }
+}

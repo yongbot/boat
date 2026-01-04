@@ -1,0 +1,13 @@
+{
+  "$id": "urn:boat:topic:power",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": true,
+  "allOf": [{ "$ref": "urn:boat:common:header" }],
+  "required": ["battery_v", "current_a"],
+  "properties": {
+    "topic": { "const": "power" },
+    "battery_v": { "type": "number" },
+    "current_a": { "type": "number" }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "$id": "urn:boat:topics:anyof",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "anyOf": [
+    { "$ref": "urn:boat:topic:beacon" },
+    { "$ref": "urn:boat:topic:pose" },
+    { "$ref": "urn:boat:topic:imu" },
+    { "$ref": "urn:boat:topic:power" },
+    { "$ref": "urn:boat:topic:motors" },
+    { "$ref": "urn:boat:topic:resources" }
+  ]
+}

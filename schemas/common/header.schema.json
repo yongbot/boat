@@ -1,0 +1,16 @@
+{
+  "$id": "urn:boat:common:header",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["boat_id", "ts_ms", "seq", "topic"],
+  "properties": {
+    "boat_id": { "type": "string", "minLength": 1, "maxLength": 64 },
+    "ts_ms": { "type": "integer", "minimum": 0 },
+    "seq": { "type": "integer", "minimum": 0 },
+    "topic": {
+      "type": "string",
+      "enum": ["beacon", "pose", "imu", "power", "motors", "resources"]
+    }
+  }
+}

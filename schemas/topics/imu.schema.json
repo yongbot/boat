@@ -1,0 +1,13 @@
+{
+  "$id": "urn:boat:topic:imu",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": true,
+  "allOf": [{ "$ref": "urn:boat:common:header" }],
+  "required": ["accel", "gyro"],
+  "properties": {
+    "topic": { "const": "imu" },
+    "accel": { "$ref": "urn:boat:common:vector3" },
+    "gyro": { "$ref": "urn:boat:common:vector3" }
+  }
+}

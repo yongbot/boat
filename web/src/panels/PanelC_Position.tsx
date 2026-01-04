@@ -1,15 +1,17 @@
-import type { Boat } from "../types/boat";
 import PanelShell from "../components/PanelShell";
-import { formatAgo } from "../utils/time";
+import type { BoatSummary } from "../types/boat";
+
+function formatAgo(ms: number) {
+  if (ms < 1000) return `${ms}ms`;
+  return `${(ms / 1000).toFixed(1)}s`;
+}
 
 export default function PanelC_Position({
   mode,
   selectedBoat,
-  stale,
 }: {
   mode: "overview" | "detail";
-  selectedBoat: Boat | null;
-  stale: boolean;
+  selectedBoat: BoatSummary | null;
 }) {
   return (
     <PanelShell
@@ -17,7 +19,7 @@ export default function PanelC_Position({
       headerRight={
         selectedBoat ? (
           <span style={{ fontSize: 12, color: "#6B7280" }}>
-            {stale ? "stale" : "live"}
+            {selectedBoat.stale ? "stale" : "live"}
           </span>
         ) : (
           <span style={{ fontSize: 12, color: "#6B7280" }}>N/A</span>
@@ -35,8 +37,7 @@ export default function PanelC_Position({
           </div>
           <div>
             <b>pos</b>: x={selectedBoat.pos.x.toFixed(2)}, y=
-            {selectedBoat.pos.y.toFixed(2)}, z=
-            {selectedBoat.pos.z.toFixed(2)}
+            {selectedBoat.pos.y.toFixed(2)}, z={selectedBoat.pos.z.toFixed(2)}
           </div>
           <div>
             <b>seq</b>: {selectedBoat.seq} / <b>status</b>:{" "}

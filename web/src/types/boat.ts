@@ -1,8 +1,10 @@
-export type Boat = {
+export type BoatSummary = {
   boat_id: string;
+  received_at: number;
   ts_ms: number;
-  pos: { x: number; y: number; z: number };
   seq: number;
   status: string;
-  received_at: number;
+  pos: { x: number; y: number; z: number };
+  cam_mjpeg_url: string | null;
+  stale: boolean;
 };

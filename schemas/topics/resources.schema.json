@@ -1,0 +1,17 @@
+{
+  "$id": "urn:boat:topic:resources",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": true,
+  "allOf": [{ "$ref": "urn:boat:common:header" }],
+  "properties": {
+    "topic": { "const": "resources" },
+    "camera": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "mjpeg_url": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}
