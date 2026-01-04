@@ -159,9 +159,16 @@ export default function App() {
 
   /* ================= layout helpers ================= */
 
+  const STACK_ORDER: Record<PanelKey, PanelKey[]> = {
+    A: ["C", "D", "B"],
+    B: ["A", "C", "D"],
+    C: ["A", "B", "D"],
+    D: ["C", "A", "B"],
+  };
+
   // 기본 배치: A C / B D
   const baseOrder: PanelKey[] = ["A", "C", "B", "D"];
-  const stackOrder = (k: PanelKey) => baseOrder.filter((x) => x !== k);
+  const stackOrder = (k: PanelKey) => STACK_ORDER[k];
   const columnOf = (k: PanelKey) => (k === "A" || k === "B" ? "LEFT" : "RIGHT");
 
   const modeFor = (k: PanelKey): "overview" | "detail" =>
