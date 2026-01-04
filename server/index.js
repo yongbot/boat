@@ -40,7 +40,6 @@ function makeAjvWithSchemas() {
   // anyOf
   const anyof = loadJson(path.join(root, "topics.anyof.schema.json"));
 
-  // add to ajv (id 기반 ref 사용)
   ajv.addSchema(header);
   ajv.addSchema(vector3);
   ajv.addSchema(beacon);
@@ -54,16 +53,13 @@ function makeAjvWithSchemas() {
   const validateAny =
     ajv.getSchema("urn:boat:topics:anyof") ?? ajv.compile(anyof);
 
-  return { ajv, validateAny };
+  return { validateAny };
 }
 
 const { validateAny } = makeAjvWithSchemas();
 
 // ===== in-memory store =====
-// boat_id -> {
-//   last_received_at: number,
-//   topics: { [topic]: { msg: object, received_at: number } }
-// }
+// boat_id -> { last_received_at, topics }
 const store = new Map();
 
 function upsertMessage(msg) {
@@ -92,7 +88,6 @@ function getBoatSummary(boatId) {
     entry.topics.pose?.received_at ??
     entry.last_received_at;
 
-  // web에서 쓰기 쉬운 요약 형태(기존 Boat 타입과 유사)
   return {
     boat_id: boatId,
     received_at,
@@ -100,7 +95,13 @@ function getBoatSummary(boatId) {
     seq: beacon?.seq ?? pose?.seq ?? 0,
     status: beacon?.status ?? "N/A",
     pos: pose?.pos ?? { x: 0, y: 0, z: 0 },
-    cam_mjpeg_url: resources?.camera?.mjpeg_url ?? null,
+
+    // ✅ 공용 스키마 그대로
+    resources: resources
+      ? {
+          camera: resources.camera,
+        }
+      : undefined,
   };
 }
 
@@ -120,11 +121,7 @@ udp.on("message", (buf) => {
   }
 
   const ok = validateAny(msg);
-  if (!ok) {
-    // 필요 시 디버깅
-    // console.log("Invalid msg", validateAny.errors);
-    return;
-  }
+  if (!ok) return;
 
   upsertMessage(msg);
 });
@@ -140,7 +137,6 @@ app.use((_, res, next) => {
   next();
 });
 
-// 보트 목록(요약)
 app.get("/boats", (req, res) => {
   const now = Date.now();
   const list = Array.from(store.keys())
@@ -155,7 +151,6 @@ app.get("/boats", (req, res) => {
   res.json(list);
 });
 
-// 특정 보트 상세 snapshot(토픽별 최신값)
 app.get("/boats/:boatId/state", (req, res) => {
   const { boatId } = req.params;
   const entry = store.get(boatId);
@@ -176,7 +171,6 @@ app.get("/boats/:boatId/state", (req, res) => {
   });
 });
 
-// stale cleanup(선택): 메모리에서 오래된 보트 제거
 setInterval(() => {
   const now = Date.now();
   for (const [boatId, entry] of store.entries()) {
