@@ -1,0 +1,13 @@
+web/src/
+App.tsx
+types/
+boat.ts
+utils/
+time.ts
+components/
+PanelShell.tsx
+panels/
+PanelA_Camera.tsx
+PanelB_Log.tsx
+PanelC_Position.tsx
+PanelD_Safety.tsx
